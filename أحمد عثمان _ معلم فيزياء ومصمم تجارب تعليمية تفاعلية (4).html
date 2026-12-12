@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>أحمد عثمان | معلم فيزياء ومصمم تجارب تعليمية تفاعلية</title>
+<meta name="claude:search" content="بورتفوليو شخصي بالعربية لمعلم فيزياء ومصمم تعليمي أردني. يعرض لعبة رياضيات تفاعلية، ودرس رياضيات HTML5، وسيناريوهات تعليمية (Storyboards)، وملف أسئلة تفاعلية للتقييم الذاتي، مع المهارات وبيانات التواصل. تصميم نظيف يدعم الوضع الداكن.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="بورتفوليو أحمد عثمان: تدريس الفيزياء، التصميم التعليمي، والمحتوى التفاعلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f8; --surface:#fff; --ink:#0e1b2b; --muted:#4a5b6e; --line:#d9e1ea;
+  --accent:#0b7a75; --accent-ink:#fff; --amber:#e9a23b; --soft:#e6f1f0;
+  --hero:#0a1522; --hero-ink:#eaf1f7;
+  --f:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08111b; --surface:#101d2c; --ink:#e8eef5; --muted:#9fb0c2; --line:#21344b;
+  --accent:#3fd0c6; --accent-ink:#06201e; --soft:#12303a; --hero:#050c14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#08111b; --surface:#101d2c; --ink:#e8eef5; --muted:#9fb0c2; --line:#21344b;
+  --accent:#3fd0c6; --accent-ink:#06201e; --soft:#12303a; --hero:#050c14; color-scheme:dark}
+html{height:100%;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);line-height:1.8;font-size:1rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--amber);color:#111;padding:8px 14px;border-radius:8px;z-index:50;font-weight:700}
+.skip:focus{top:calc(8px + env(safe-area-inset-top,0px))}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 5%}
+.bar b{font-weight:700;font-size:1.05rem}
+.bar nav{display:flex;gap:6px}
+.bar nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem;padding:6px 12px;border-radius:8px}
+.bar nav a:hover{color:var(--accent);background:var(--soft)}
+.theme{border:1px solid var(--line);background:none;color:var(--ink);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.05rem}
+.theme:hover{background:var(--soft)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--hero);color:var(--hero-ink);padding:84px 5% 92px;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px}
+.hero-in{max-width:1080px;margin:0 auto}
+.hero h1{font-size:clamp(1.9rem,5vw,3.3rem);font-weight:700;line-height:1.35;max-width:22ch}
+.hero p{margin-top:16px;max-width:52ch;color:#b9c8d8;font-size:1.08rem}
+.facts{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.facts span{border:1px solid rgba(255,255,255,.2);padding:4px 14px;border-radius:999px;font-size:.88rem;color:#d3deea}
+.cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:12px;font-family:inherit;font-size:1rem;border:0;cursor:pointer}
+.btn.main{background:var(--amber);color:#1a1205}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.ghost{border:1px solid rgba(255,255,255,.35);color:var(--hero-ink);background:transparent}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+/* sections */
+.wrap{max-width:1080px;margin:0 auto;padding:56px 5% 8px}
+.head{margin-bottom:26px}
+.head h2{font-size:1.65rem;font-weight:700}
+.head p{color:var(--muted);max-width:60ch}
+
+/* live projects */
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.proj{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.proj.game{border-top-color:var(--amber)}
+.proj .k{font-size:.85rem;color:var(--muted);font-weight:500}
+.proj h3{font-size:1.3rem;font-weight:700}
+.proj p{color:var(--muted);flex:1}
+.proj .btn{align-self:flex-start;background:var(--accent);color:var(--accent-ink);padding:10px 22px}
+.proj .btn:hover{filter:brightness(1.1)}
+.proj.game .btn{background:var(--amber);color:#1a1205}
+.proj{position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}
+.proj .btn::after{content:"";position:absolute;inset:0;border-radius:14px}
+.proj:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.16);border-color:var(--accent)}
+.proj.game:hover{border-color:var(--amber)}
+.proj:hover .btn{filter:brightness(1.12)}
+.proj:focus-within{outline:3px solid var(--amber);outline-offset:3px}
+.g{position:absolute;top:8px;inset-inline-end:20px;font:700 3.6rem/1 Georgia,serif;color:var(--accent);opacity:.16;pointer-events:none}
+.proj.game .g{color:var(--amber);opacity:.28}
+
+/* documents */
+.docs{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.doc{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:20px 24px;text-decoration:none;border-top:1px solid var(--line)}
+.doc:first-child{border-top:0}
+.doc:hover{background:var(--soft)}
+.doc h3{font-size:1.08rem;font-weight:700}
+.doc p{color:var(--muted);font-size:.93rem;grid-column:1}
+.doc .t{font-size:.88rem;color:var(--accent);font-weight:700;grid-row:1/3;grid-column:2;white-space:nowrap;border:1.5px solid var(--accent);padding:6px 16px;border-radius:999px;transition:background .2s,color .2s}
+.doc:hover .t{background:var(--accent);color:var(--accent-ink)}
+.doc:hover h3{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:560px){.doc{grid-template-columns:1fr}.doc .t{grid-row:auto;grid-column:1;justify-self:start}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.sk h3{font-size:1.02rem;font-weight:700;margin-bottom:12px;color:var(--accent)}
+.sk ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{background:var(--bg);border:1px solid var(--line);padding:3px 13px;border-radius:999px;font-size:.88rem;font-weight:500}
+
+/* experiments */
+.sim{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:24px}
+.sim h3{font-size:1.3rem;font-weight:700}
+.sim .desc{color:var(--muted);margin:6px 0 16px;max-width:70ch}
+.sim .cvw{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f8fafc}
+.sim canvas{width:100%;height:auto;display:block;touch-action:none}
+.sim .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:16px;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;align-items:center}
+.sim .cg{display:flex;flex-direction:column;gap:6px}
+.sim .cg label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;font-weight:500;color:var(--muted)}
+.sim .vb{color:var(--accent);font-weight:700;background:var(--soft);padding:1px 8px;border-radius:6px;direction:ltr}
+.sim select{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:500;cursor:pointer}
+.sim input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.sim .bt{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.sim button{font:inherit;font-weight:700;padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.sim button:hover:not(:disabled){background:var(--soft)}
+.sim button.pr{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sim button.pr:hover:not(:disabled){filter:brightness(1.1)}
+.sim button.dg{color:#e11d48;border-color:rgba(225,29,72,.4);padding:5px 14px;font-size:.88rem}
+.sim button:disabled{opacity:.5;cursor:not-allowed}
+.sim .res{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-weight:700}
+.sim .res .num{font-size:1.35rem;color:var(--accent);direction:ltr;font-variant-numeric:tabular-nums}
+.sim .twh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 10px}
+.sim .twh h4{font-size:1.05rem;color:var(--accent)}
+.sim .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.sim table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+.sim th,.sim td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sim th{background:var(--bg);color:var(--muted);font-size:.92rem}
+.sim tbody tr:last-child td{border-bottom:0}
+.sim .empty{color:var(--muted);padding:18px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.ct{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ct small{display:block;color:var(--muted);font-weight:500}
+.ct a,.ct strong{font-weight:700;direction:ltr;unicode-bidi:plaintext;display:inline-block;text-decoration:none;overflow-wrap:anywhere}
+.ct a:hover{color:var(--accent)}
+.ct .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.mini{font-family:inherit;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:2px 12px;cursor:pointer;font-size:.82rem}
+.mini:hover{background:var(--soft)}
+footer{margin-top:56px;padding:24px 5%;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:640px){.bar nav{display:none}.hero{padding:60px 5% 68px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">انتقل إلى الأعمال</a>
+
+<header class="bar">
+  <b>أحمد عثمان <small style="font-weight:400;color:var(--muted);font-size:.85rem">معلم فيزياء ومصمم تعليمي</small></b>
+  <nav aria-label="التنقل الرئيسي">
+    <a href="#work">الأعمال</a><a href="#lab">التجارب</a><a href="#docs">التصميم التعليمي</a><a href="#skills">المهارات</a><a href="#contact">التواصل</a>
+  </nav>
+  <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الداكن والفاتح">◐</button>
+</header>
+
+<section class="hero">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <h1>أدرّس الفيزياء، وأصمم تجارب تعليمية تفاعلية</h1>
+    <p>بكالوريوس فيزياء من الجامعة الأردنية. أدرّس الفيزياء والرياضيات، وأحوّل المناهج إلى دروس وألعاب وأنشطة رقمية تفاعلية.</p>
+    <div class="cta">
+      <a class="btn main" href="https://ahmad003-creator.github.io/Math-game/" target="_blank" rel="noopener noreferrer">العب اللعبة التعليمية</a>
+      <a class="btn ghost" href="#work">شاهد الأعمال</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="wrap" id="work" aria-labelledby="h-work">
+    <div class="head"><h2 id="h-work">أعمال تفاعلية تعمل مباشرة</h2><p>جرّبها كما يراها الطالب، من دون تحميل أو تسجيل. اضغط على أي بطاقة لفتحها في تبويب جديد.</p></div>
+    <div class="live">
+      <article class="proj game">
+        <span class="g" aria-hidden="true">Σ</span>
+        <span class="k">لعبة رياضيات</span>
+        <h3>لعبة تعليمية تفاعلية</h3>
+        <p>لعبة رقمية تدمج التحدي والمنافسة الإيجابية لترسيخ المهارات الحسابية وتحفيز الطلبة.</p>
+        <a class="btn" href="https://ahmad003-creator.github.io/Math-game/" target="_blank" rel="noopener noreferrer">العب الآن ↗</a>
+      </article>
+      <article class="proj">
+        <span class="g" aria-hidden="true">∫</span>
+        <span class="k">درس HTML5</span>
+        <h3>درس رياضيات تفاعلي</h3>
+        <p>وحدة تعليمية مبنية بتقنيات الويب تعرض مفاهيم الرياضيات بصورة بصرية مبسطة.</p>
+        <a class="btn" href="https://ahmad003-creator.github.io/portfolio/" target="_blank" rel="noopener noreferrer">افتح الدرس ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="lab" aria-labelledby="h-lab">
+    <div class="head"><h2 id="h-lab">تجارب فيزيائية</h2><p>محاكاة تتحكم بمتغيراتها وتسجّل قياساتها بنفسك داخل الصفحة.</p></div>
+    <article class="sim">
+      <h3>تجربة استهلالية: الزخم الخطي</h3>
+      <p class="desc">تُفلَت كرة من ارتفاع محدد على مسار مائل لتصطدم بكوب، ثم تُقاس المسافة التي يقطعها الكوب. غيّر نوع الكرة والارتفاع (أو اسحب المقبض الأحمر على الحامل)، وسجّل المحاولات في الجدول.</p>
+      <div class="cvw"><canvas id="cv" width="900" height="390" role="img" aria-label="محاكاة كرة تنزل على مسار مائل وتصطدم بكوب"></canvas></div>
+      <div class="ctl">
+        <div class="cg"><label for="ball">نوع الكرة</label>
+          <select id="ball"><option value="glass">كرة زجاجية (20 g)</option><option value="tennis">كرة تنس (58 g)</option></select></div>
+        <div class="cg"><label for="h"><span>الارتفاع الرأسي (h)</span><span class="vb"><span id="hv">15</span> cm</span></label>
+          <input type="range" id="h" min="5" max="25" step="1" value="15"></div>
+        <div class="bt"><button class="pr" id="run" type="button">▶ إفلات الكرة</button><button id="rst" type="button">↺ إعادة</button></div>
+      </div>
+      <div class="res"><span>المسافة التي يقطعها الكوب (Δx):</span><span class="num"><span id="dx">0.0</span> cm</span></div>
+      <div class="twh"><h4>جدول البيانات المسجّلة</h4><button class="dg" id="clr" type="button">مسح الجدول</button></div>
+      <div class="tbl"><table><thead><tr><th>المحاولة</th><th>نوع الكرة</th><th>الارتفاع h (cm)</th><th>إزاحة الكوب Δx (cm)</th></tr></thead>
+        <tbody id="tb"><tr id="emp"><td colspan="4" class="empty">لا توجد محاولات مسجّلة بعد، اضغط على «إفلات الكرة» لبدء القياس.</td></tr></tbody></table></div>
+    </article>
+  </section>
+
+  <section class="wrap" id="docs" aria-labelledby="h-docs">
+    <div class="head"><h2 id="h-docs">وثائق التصميم التعليمي</h2><p>سيناريوهات وملفات تقييم تُظهر كيف أخطط للدرس الرقمي قبل بنائه. اضغط على أي صف لفتح الملف في Google Drive.</p></div>
+    <div class="docs">
+      <a class="doc" href="https://docs.google.com/document/d/1NRa2uVA_o8_K4F6A8v6a-h-3ozPuJchf/edit?usp=sharing&amp;ouid=118327531635023498712&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">
+        <h3>سيناريو تعليمي (1)</h3>
+        <p>Storyboard متكامل: تسلسل العرض، الأهداف التعليمية، التفاعل البصري، ونصوص السرد.</p>
+        <span class="t">افتح المستند ↗</span>
+      </a>
+      <a class="doc" href="https://docs.google.com/document/d/1v5SgTfxOgQaBl-am561kxSuWb0F0I6I6/edit?usp=sharing&amp;ouid=118327531635023498712&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">
+        <h3>سيناريو تعليمي (2)</h3>
+        <p>نموذج تطبيقي يبسّط المفاهيم وينظّم العناصر التفاعلية والتقويمية داخل الدرس.</p>
+        <span class="t">افتح المستند ↗</span>
+      </a>
+      <a class="doc" href="https://docs.google.com/presentation/d/1cGoBmmsfcspKbBY-rMwfF5C580_U5Gaf/edit?usp=sharing&amp;ouid=118327531635023498712&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">
+        <h3>أسئلة تفاعلية وتقييم ذاتي</h3>
+        <p>عرض يقيس فهم الطلبة ويعطيهم تغذية راجعة فورية ليقيّموا أنفسهم خطوة بخطوة.</p>
+        <span class="t">افتح العرض ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap" id="skills" aria-labelledby="h-sk">
+    <div class="head"><h2 id="h-sk">المهارات</h2></div>
+    <div class="skills">
+      <div class="sk"><h3>التدريس</h3><ul><li>تدريس الفيزياء والرياضيات</li><li>تخطيط الدروس</li><li>إدارة الصف والمختبرات</li><li>التعلّم الاستقصائي</li><li>إعداد الاختبارات والتقييم</li></ul></div>
+      <div class="sk"><h3>التصميم التعليمي والمحتوى الرقمي</h3><ul><li>Instructional Design</li><li>Articulate Storyline</li><li>H5P</li><li>رقمنة المناهج</li><li>التقييم الرقمي</li></ul></div>
+      <div class="sk"><h3>البرمجة والأدوات</h3><ul><li>LaTeX</li><li>Mathematica</li><li>Python</li><li>C++</li><li>Word وExcel وPowerPoint</li></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact" aria-labelledby="h-ct">
+    <div class="head"><h2 id="h-ct">تواصل معي</h2><p>للتعاون في تطوير محتوى تعليمي أو التدريس.</p></div>
+    <div class="contact">
+      <div class="ct"><small>الموقع</small><strong>عمّان، الأردن</strong></div>
+      <div class="ct"><small>الهاتف</small><div class="row"><a href="tel:+962781246996">+962 781 246 996</a><a class="mini" href="https://wa.me/962781246996" target="_blank" rel="noopener noreferrer">واتساب</a></div></div>
+      <div class="ct"><small>البريد الإلكتروني</small><div class="row"><a href="mailto:ahmadhussien433@gmail.com">ahmadhussien433@gmail.com</a><button class="mini" id="copy" type="button">نسخ</button></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 أحمد عثمان<br><span dir="ltr" style="font-family:Georgia,serif;font-style:italic">knowledge = ∫ experience dt</span></footer>
+
+<script>
+(function(){
+  /* theme toggle */
+  var root=document.documentElement,btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+  /* copy email */
+  var c=document.getElementById('copy');
+  c.addEventListener('click',function(){
+    var t='ahmadhussien433@gmail.com';
+    try{navigator.clipboard.writeText(t).then(function(){c.textContent='تم النسخ'},function(){c.textContent=t})}
+    catch(e){c.textContent=t}
+    setTimeout(function(){c.textContent='نسخ'},2200);
+  });
+  /* hero: two interfering waves */
+  var cv=document.getElementById('wave'),x=cv.getContext('2d'),W,H,t=0,m=1;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=cv.width=r.width*d;H=cv.height=r.height*d;x.setTransform(d,0,0,d,0,0);W/=d;H/=d}
+  function line(a,f,p,col,y0){
+    x.beginPath();
+    for(var i=0;i<=W;i+=6){var y=y0+a*Math.sin(i*f+p)+a*.5*Math.sin(i*f*2.3-p*1.4);i?x.lineTo(i,y):x.moveTo(i,y)}
+    x.strokeStyle=col;x.lineWidth=1.6;x.stroke();
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var k=0;k<5;k++){
+      line(18+k*5,(.008+k*.0012)*m,t+k*.7,'rgba(63,208,198,'+(0.38-k*.05)+')',H*.72+k*14);
+    }
+    line(26,.011*m,-t*1.2,'rgba(233,162,59,.55)',H*.8);
+    if(!still){t+=.012+.006*m;requestAnimationFrame(draw)}
+  }
+  size();draw();
+  addEventListener('resize',function(){size();if(still)draw()});
+})();
+
+/* experiment: linear momentum */
+(function(){
+  const cv=document.getElementById('cv');if(!cv)return;
+  const c=cv.getContext('2d');
+  const g=9.8,mu=0.6,e=0.3,M=0.015;
+  const PX=500,endX=360,rodY=315,Lx=250,topX=endX-Lx;
+  const H_MIN=5,H_MAX=25;
+  const B={
+    glass:{n:'كرة زجاجية',m:0.020,r:9,f:5/7,c1:'#e0f7fa',c2:'#0284c7',c3:'#0369a1'},
+    tennis:{n:'كرة تنس',m:0.058,r:14,f:3/5,c1:'#fef08a',c2:'#84cc16',c3:'#4d7c0f'}
+  };
+  const $=id=>document.getElementById(id);
+  let st,rec=0,last=0,rafId=null,draggingH=false;
+  function hcm(){return +$('h').value}
+  function emptyRow(){const tr=document.createElement('tr');tr.id='emp';const td=document.createElement('td');td.colSpan=4;td.className='empty';td.textContent='لا توجد محاولات مسجّلة بعد، اضغط على «إفلات الكرة» لبدء القياس.';tr.appendChild(td);return tr}
+  function setHcm(val){
+    const cl=Math.max(H_MIN,Math.min(H_MAX,Math.round(val)));
+    $('h').value=cl;$('hv').textContent=cl;
+    if(st.ph==='idle'||st.ph==='done')reset();else draw();
+  }
+  function geo(){
+    const hp=hcm()*5;
+    return{hp,topY:rodY-hp,th:Math.atan2(hp,Lx),L:Math.hypot(Lx,hp)/PX};
+  }
+  function reset(){
+    if(rafId){cancelAnimationFrame(rafId);rafId=null}
+    st={ph:'idle',s:0,v:0,cx:endX,V:0,rot:0};
+    $('dx').textContent='0.0';
+    $('run').disabled=false;$('h').disabled=false;$('ball').disabled=false;
+    draw();
+  }
+  function run(){
+    reset();st.ph='ramp';
+    $('run').disabled=true;$('h').disabled=true;$('ball').disabled=true;
+    last=0;rafId=requestAnimationFrame(loop);
+  }
+  function loop(t){
+    if(st.ph==='idle'||st.ph==='done')return;
+    let dt=(last?Math.min(0.033,(t-last)/1000):0.016)*0.75;
+    last=t;
+    const b=B[$('ball').value],G=geo();
+    if(st.ph==='ramp'){
+      const a=g*Math.sin(G.th)*b.f;
+      const prevS=st.s,prevV=st.v;
+      st.v+=a*dt;st.s+=st.v*dt;
+      st.rot+=(st.s-prevS)*PX/b.r;
+      if(st.s>=G.L){
+        const remDist=Math.max(0,G.L-prevS);
+        const tHit=st.v>prevV?(Math.sqrt(Math.max(0,prevV*prevV+2*a*remDist))-prevV)/a:0;
+        const vAtEnd=prevV+a*Math.max(0,tHit);
+        st.s=G.L;st.v=vAtEnd;
+        st.V=b.m*(1+e)*st.v/(b.m+M);
+        st.ph='cup';
+        stepCup(Math.max(0,dt-tHit));
+      }
+    }else if(st.ph==='cup'){stepCup(dt)}
+    draw();
+    if(st.ph!=='done')rafId=requestAnimationFrame(loop);
+  }
+  function stepCup(dt){
+    if(dt<=0||st.ph!=='cup')return;
+    const dec=mu*g,tStop=st.V/dec;
+    if(dt>=tStop){
+      const disp=st.V*tStop-0.5*dec*tStop*tStop;
+      st.cx+=Math.max(0,disp)*PX;st.V=0;st.ph='done';finish();
+    }else{
+      const nextV=st.V-dec*dt,avgV=0.5*(st.V+nextV);
+      st.cx+=Math.max(0,avgV*dt)*PX;st.V=nextV;
+      $('dx').textContent=Math.max(0,(st.cx-endX)/PX*100).toFixed(1);
+    }
+  }
+  function finish(){
+    const d=Math.max(0,Math.round(((st.cx-endX)/PX*100)*10)/10);
+    $('dx').textContent=d.toFixed(1);
+    const emp=$('emp');if(emp)emp.remove();
+    rec++;
+    const tr=document.createElement('tr');
+    [rec,B[$('ball').value].n,hcm(),d.toFixed(1)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+    $('tb').appendChild(tr);
+    $('h').disabled=false;$('ball').disabled=false;$('run').disabled=false;
+  }
+  function canDrag(){return st.ph==='idle'||st.ph==='done'}
+  function pos(evt){
+    const r=cv.getBoundingClientRect();
+    return{x:(evt.clientX-r.left)*cv.width/r.width,y:(evt.clientY-r.top)*cv.height/r.height};
+  }
+  function overHandle(p,G){
+    const ax=topX-54,hy=G.topY;
+    return(Math.abs(p.x-ax)<=28&&Math.abs(p.y-hy)<=24)||(Math.abs(p.x-(topX-8))<=26&&Math.abs(p.y-hy)<=22)||(Math.abs(p.x-topX)<=22&&Math.abs(p.y-hy)<=22);
+  }
+  cv.addEventListener('pointerdown',function(evt){
+    if(!canDrag())return;
+    const p=pos(evt);
+    if(overHandle(p,geo())){
+      draggingH=true;cv.setPointerCapture(evt.pointerId);cv.style.cursor='ns-resize';
+      setHcm((rodY-p.y)/5);
+    }
+  });
+  cv.addEventListener('pointermove',function(evt){
+    const p=pos(evt);
+    if(draggingH){setHcm((rodY-p.y)/5);return}
+    cv.style.cursor=(canDrag()&&overHandle(p,geo()))?'ns-resize':'default';
+  });
+  function endDrag(evt){
+    if(draggingH){
+      draggingH=false;
+      if(evt&&cv.hasPointerCapture(evt.pointerId))cv.releasePointerCapture(evt.pointerId);
+      cv.style.cursor='default';
+    }
+  }
+  cv.addEventListener('pointerup',endDrag);
+  cv.addEventListener('pointercancel',endDrag);
+  function draw(){
+    const b=B[$('ball').value],G=geo();
+    c.clearRect(0,0,900,390);
+    const bg=c.createLinearGradient(0,0,0,390);
+    bg.addColorStop(0,'#f8fafc');bg.addColorStop(1,'#eef2f6');
+    c.fillStyle=bg;c.fillRect(0,0,900,390);
+    c.strokeStyle='rgba(148,163,184,0.16)';c.lineWidth=1;
+    for(let gx=0;gx<=900;gx+=25){c.beginPath();c.moveTo(gx,0);c.lineTo(gx,rodY+4);c.stroke()}
+    for(let gy=0;gy<=rodY;gy+=25){c.beginPath();c.moveTo(0,gy);c.lineTo(900,gy);c.stroke()}
+    const tg=c.createLinearGradient(0,rodY+4,0,rodY+34);
+    tg.addColorStop(0,'#cbd5e1');tg.addColorStop(1,'#94a3b8');
+    c.fillStyle=tg;c.fillRect(0,rodY+4,900,26);
+    c.fillStyle='#64748b';c.fillRect(0,rodY+30,900,6);
+    c.strokeStyle='#334155';c.fillStyle='#1e293b';c.lineWidth=1.2;
+    c.font='600 11px system-ui, sans-serif';c.textAlign='center';
+    for(let i=0;endX+i*25<=880;i++){
+      const x=endX+i*25,major=i%2===0;
+      c.beginPath();c.moveTo(x,rodY+4);c.lineTo(x,rodY+(major?15:10));c.stroke();
+      if(major)c.fillText(i*5,x,rodY+26);
+    }
+    c.fillText('cm',890,rodY+26);
+    c.fillStyle='#64748b';c.fillRect(topX-36,rodY-4,52,8);
+    c.fillStyle='#94a3b8';c.fillRect(topX-16,G.topY-12,10,rodY-G.topY+12);
+    c.fillStyle='#475569';c.fillRect(topX-20,G.topY-4,24,10);
+    const ax=topX-54;
+    c.strokeStyle='#e11d48';c.fillStyle='#e11d48';c.lineWidth=2;
+    c.setLineDash([4,3]);c.beginPath();c.moveTo(ax,G.topY);c.lineTo(topX,G.topY);c.stroke();c.setLineDash([]);
+    c.beginPath();c.moveTo(ax,G.topY);c.lineTo(ax,rodY+4);c.stroke();
+    [[G.topY,1],[rodY+4,-1]].forEach(p=>{
+      c.beginPath();c.moveTo(ax,p[0]);c.lineTo(ax-4,p[0]+8*p[1]);c.lineTo(ax+4,p[0]+8*p[1]);c.closePath();c.fill();
+    });
+    if(canDrag()){
+      c.save();
+      c.fillStyle=draggingH?'rgba(225,29,72,0.22)':'rgba(225,29,72,0.12)';
+      c.beginPath();c.arc(ax,G.topY,draggingH?13:10,0,Math.PI*2);c.fill();
+      c.restore();
+    }
+    c.font='bold 13px system-ui, sans-serif';c.textAlign='center';
+    c.fillText('h = '+hcm()+' cm',ax,G.topY-14);
+    c.lineCap='round';c.lineJoin='round';
+    c.strokeStyle='#d97706';c.lineWidth=6;
+    c.beginPath();c.moveTo(topX,G.topY-5);c.lineTo(endX,rodY-5);c.lineTo(860,rodY-5);c.stroke();
+    c.strokeStyle='#b45309';c.lineWidth=7;
+    c.beginPath();c.moveTo(topX,G.topY+1);c.lineTo(endX,rodY+1);c.lineTo(860,rodY+1);c.stroke();
+    c.save();c.translate(topX+4,G.topY);c.rotate(G.th);
+    c.fillStyle='#e11d48';c.fillRect(-2,-10,4,14);c.restore();
+    const cx=st.cx,cy=rodY-3;
+    const cg=c.createLinearGradient(cx,cy-44,cx,cy);
+    cg.addColorStop(0,'rgba(255,255,255,0.92)');cg.addColorStop(1,'rgba(203,213,225,0.85)');
+    c.fillStyle=cg;c.strokeStyle='#64748b';c.lineWidth=2;
+    c.beginPath();c.moveTo(cx,cy-44);c.lineTo(cx+52,cy-33);c.lineTo(cx+52,cy-11);c.lineTo(cx,cy);c.closePath();c.fill();c.stroke();
+    c.strokeStyle='#0284c7';c.lineWidth=2.5;
+    c.beginPath();c.moveTo(cx,cy-44);c.lineTo(cx,cy);c.stroke();
+    let bx,by;
+    if(st.ph==='idle'||st.ph==='ramp'){
+      const d=st.s*PX,n=b.r+3;
+      bx=topX+d*Math.cos(G.th)+Math.sin(G.th)*n;
+      by=G.topY+d*Math.sin(G.th)-Math.cos(G.th)*n;
+    }else{bx=cx+28;by=cy-b.r-3}
+    c.save();c.translate(bx,by);c.rotate(st.rot);
+    const gr=c.createRadialGradient(-b.r*0.35,-b.r*0.35,1,0,0,b.r);
+    gr.addColorStop(0,b.c1);gr.addColorStop(0.65,b.c2);gr.addColorStop(1,b.c3);
+    c.fillStyle=gr;c.beginPath();c.arc(0,0,b.r,0,Math.PI*2);c.fill();
+    if($('ball').value==='tennis'){
+      c.strokeStyle='rgba(255,255,255,0.85)';c.lineWidth=1.6;
+      c.beginPath();c.arc(-b.r*0.25,0,b.r*0.75,-0.85,0.85);c.stroke();
+    }else{
+      c.strokeStyle='rgba(255,255,255,0.5)';c.lineWidth=1.2;
+      c.beginPath();c.moveTo(-b.r*0.5,0);c.lineTo(b.r*0.5,0);c.stroke();
+    }
+    c.restore();
+    if(st.cx>endX+1){
+      const dy=rodY+52;
+      c.strokeStyle='#0284c7';c.fillStyle='#0284c7';c.lineWidth=2.2;
+      c.beginPath();c.moveTo(endX,dy);c.lineTo(st.cx,dy);
+      c.moveTo(endX,dy-6);c.lineTo(endX,dy+6);
+      c.moveTo(st.cx,dy-6);c.lineTo(st.cx,dy+6);c.stroke();
+      c.font='bold 14px system-ui, sans-serif';c.textAlign='center';
+      c.fillText('Δx = '+((st.cx-endX)/PX*100).toFixed(1)+' cm',(endX+st.cx)/2,dy+18);
+    }
+  }
+  $('h').oninput=function(){
+    $('hv').textContent=this.value;
+    if(st.ph==='idle'||st.ph==='done')reset();
+  };
+  $('ball').onchange=reset;
+  $('run').onclick=run;
+  $('rst').onclick=reset;
+  $('clr').onclick=function(){$('tb').textContent='';$('tb').appendChild(emptyRow());rec=0};
+  reset();
+})();
+</script>
+</body>
+</html>
